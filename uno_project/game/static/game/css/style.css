@@ -10,11 +10,11 @@ button:focus-visible { outline: 3px solid var(--putih); outline-offset: 4px; }
 .judul, .label, .jumlah { font-family: "Bungee", "Arial Black", sans-serif; font-weight: 400; }
 .judul { text-shadow: 3px 3px 0 var(--merah), 6px 6px 0 rgb(0 0 0 / .35); }
 
-/* ---------- kartu (wajik putih di tengah) ---------- */
-.kartu { --w: 100px; position: relative; flex: none; display: block; width: var(--w); height: calc(var(--w) * 1.48); border: calc(var(--w) * .045) solid #fff; border-radius: calc(var(--w) * .13); background: var(--c, var(--hitam)); box-shadow: 0 8px 18px rgb(0 0 0 / .4); font-family: "Bungee", "Arial Black", sans-serif; font-weight: 400; line-height: 1; color: #fff; user-select: none; text-align: center; overflow: hidden; }
-.kartu::before { content: ""; position: absolute; inset: 14% 6%; background: #fff; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.kartu .pt { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--w) * .3); color: var(--c, var(--hitam)); z-index: 1; }
-.kartu .pj, .kartu .pk { position: absolute; z-index: 1; font-size: calc(var(--w) * .13); }
+/* ---------- kartu (oval putih miring) ---------- */
+.kartu { --w: 100px; position: relative; isolation: isolate; flex: none; display: block; width: var(--w); height: calc(var(--w) * 1.48); border: calc(var(--w) * .05) solid #fff; border-radius: calc(var(--w) * .14); background: var(--c, var(--hitam)); box-shadow: 0 8px 18px rgb(0 0 0 / .4); font-family: "Bungee", "Arial Black", sans-serif; font-weight: 400; line-height: 1; color: #fff; user-select: none; text-align: center; }
+.kartu::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: #fff; transform: rotate(-28deg); }
+.kartu .pt { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--w) * .26); color: var(--c); z-index: 1; }
+.kartu .pj, .kartu .pk { position: absolute; z-index: 1; font-size: calc(var(--w) * .095); text-shadow: 1px 1px 0 rgb(0 0 0 / .3); }
 .kartu .pj { top: 4%; left: 8%; }
 .kartu .pk { bottom: 4%; right: 8%; transform: rotate(180deg); }
 .kartu.merah { --c: var(--merah); }
@@ -22,8 +22,10 @@ button:focus-visible { outline: 3px solid var(--putih); outline-offset: 4px; }
 .kartu.kuning { --c: var(--kuning); }
 .kartu.hijau { --c: var(--hijau); }
 .kartu.hitam { --c: var(--hitam); }
+.kartu.hitam .pt { background: conic-gradient(var(--merah) 0 25%, var(--kuning) 0 50%, var(--hijau) 0 75%, var(--biru) 0); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 2px var(--hitam); }
+.kartu.belakang { --c: var(--hitam); }
 .kartu.belakang::before { background: var(--merah); }
-.kartu.belakang .pt { color: #fff; }
+.kartu.belakang .pt { color: #fff; font-size: calc(var(--w) * .2); transform: rotate(-28deg); }
 
 /* ---------- halaman awal ---------- */
 .awal { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px 16px; text-align: center; }
