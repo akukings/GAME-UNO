@@ -2,10 +2,7 @@
 {% block atribut %} class="aktif-{{ g.warna_aktif }}"{% endblock %}
 {% block konten %}
 <header class="atas">
-  <h1 class="judul">Kartu K4</h1>
-  <form method="post" action="{% url 'game:mulai' %}">{% csrf_token %}
-    <button class="btn btn-light rounded-pill fw-bold px-4">Game baru</button>
-  </form>
+  <h1 class="judul">UNO</h1>
 </header>
 
 <main class="meja">
@@ -24,7 +21,7 @@
     <form method="post" action="{% url 'game:ambil' %}" class="tumpukan">
       {% csrf_token %}<input type="hidden" name="langkah" value="{{ g.langkah }}">
       <button class="dek" aria-label="Ambil kartu" {% if not bisa_jalan %}disabled{% endif %}>
-        <span class="kartu belakang"><span class="pt">K4</span></span>
+        <span class="kartu belakang"><span class="pt">UNO</span></span>
       </button>
       <span>Ambil ({{ g.dek|length }})</span>
     </form>
