@@ -1,0 +1,18 @@
+{% extends "game/base.html" %}
+{% block konten %}
+<main class="awal">
+  <div class="pajangan" aria-hidden="true">
+    {% include "game/kartu.html" with warna="merah" simbol="7" kelas="" %}
+    {% include "game/kartu.html" with warna="kuning" simbol="+2" kelas="" %}
+    {% include "game/kartu.html" with warna="hijau" simbol="3" kelas="" %}
+    {% include "game/kartu.html" with warna="biru" simbol="0" kelas="" %}
+    {% include "game/kartu.html" with warna="hitam" simbol="+4" kelas="" %}
+  </div>
+  <h1 class="judul">Kartu K4</h1>
+  <p>Kamu melawan dua CPU. Habiskan kartumu lebih dulu untuk menang.</p>
+  <form method="post" action="{% url 'game:mulai' %}">
+    {% csrf_token %}
+    <button class="btn btn-warning btn-lg rounded-pill fw-bold px-5">Mulai bermain</button>
+  </form>
+</main>
+{% endblock %}

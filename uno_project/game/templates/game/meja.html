@@ -1,0 +1,88 @@
+{% extends "game/base.html" %}
+{% block atribut %} class="aktif-{{ g.warna_aktif }}"{% endblock %}
+{% block konten %}
+<header class="atas">
+  <h1 class="judul">Kartu K4</h1>
+  <form method="post" action="{% url 'game:mulai' %}">{% csrf_token %}
+    <button class="btn btn-light rounded-pill fw-bold px-4">Game baru</button>
+  </form>
+</header>
+
+<main class="meja">
+  <section class="lawan" aria-label="Lawan">
+    {% for l in lawan %}
+    <div class="pemain {% if l.aktif %}sedang-jalan{% endif %}">
+      <span class="avatar" aria-hidden="true">{% if forloop.first %}🦊{% else %}🐼{% endif %}</span>
+      <strong>{{ l.nama }}</strong>
+      <div class="kipas" aria-hidden="true">{% for x in l.punggung %}<span class="mini"></span>{% endfor %}</div>
+      <span class="jumlah">{{ l.jumlah }} kartu</span>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="tengah-meja" aria-label="Tengah meja">
+    <form method="post" action="{% url 'game:ambil' %}" class="tumpukan">
+      {% csrf_token %}<input type="hidden" name="langkah" value="{{ g.langkah }}">
+      <button class="dek" aria-label="Ambil kartu" {% if not bisa_jalan %}disabled{% endif %}>
+        <span class="kartu belakang"><span class="pt">K4</span></span>
+      </button>
+      <span>Ambil ({{ g.dek|length }})</span>
+    </form>
+    <div class="buangan">
+      {% if bawah %}<div class="bawah-tumpukan" aria-hidden="true">{% include "game/kartu.html" with warna=bawah.warna simbol=simbol_bawah kelas="" %}</div>{% endif %}
+      <div class="teratas">{% include "game/kartu.html" with warna=atas.warna simbol=simbol_atas kelas="" %}</div>
+    </div>
+  </section>
+
+  <div class="status" role="status">
+    <p class="label">{% if g.selesai %}Permainan selesai{% elif g.giliran_manusia %}Giliranmu{% else %}Giliran {{ nama_giliran }}{% endif %} • Warna: {{ g.warna_aktif }}</p>
+    <p>{{ g.catatan.0 }}</p>
+  </div>
+
+  <section class="tangan" aria-label="Kartumu">
+    <form method="post" action="{% url 'game:mainkan' %}">
+      {% csrf_token %}<input type="hidden" name="langkah" value="{{ g.langkah }}">
+      {% for t in tangan %}
+      <button name="indeks" value="{{ t.indeks }}" class="pilih" {% if not t.boleh %}disabled{% endif %}>
+        {% include "game/kartu.html" with warna=t.kartu.warna simbol=t.simbol kelas="" %}
+      </button>
+      {% endfor %}
+    </form>
+  </section>
+
+  <p class="petunjuk">Klik kartu yang menyala. Tidak ada yang cocok? Klik tumpukan dek.</p>
+</main>
+
+{{ g.gerak|json_script:"data-gerak" }}
+
+{% if giliran_cpu %}
+<form method="post" action="{% url 'game:cpu' %}" id="form-cpu">
+  {% csrf_token %}<input type="hidden" name="langkah" value="{{ g.langkah }}">
+  <noscript><button class="btn btn-light rounded-pill fw-bold">Lanjutkan giliran CPU</button></noscript>
+</form>
+{% endif %}
+
+{% if g.menunggu_warna %}
+<div class="layar">
+  <form method="post" action="{% url 'game:warna' %}" class="panel" role="dialog" aria-modal="true" aria-labelledby="judul-warna">
+    {% csrf_token %}<input type="hidden" name="langkah" value="{{ g.langkah }}">
+    <h2 id="judul-warna">Pilih warna</h2>
+    <div class="pilihan-warna">
+      {% for w in daftar_warna %}<button name="warna" value="{{ w }}" class="warna-{{ w }}">{{ w|capfirst }}</button>{% endfor %}
+    </div>
+    <button class="batal" formaction="{% url 'game:batal' %}">Batal</button>
+  </form>
+</div>
+{% endif %}
+
+{% if g.selesai %}
+<div class="layar">
+  <form method="post" action="{% url 'game:mulai' %}" class="panel" role="dialog" aria-modal="true" aria-labelledby="judul-hasil">
+    {% csrf_token %}
+    <h2 id="judul-hasil">{% if not g.pemenang %}Seri{% elif g.pemenang == "Kamu" %}Kamu menang!{% else %}{{ g.pemenang }} menang{% endif %}</h2>
+    <p>{% if not g.pemenang %}Kartu di dek sudah habis.{% elif g.pemenang == "Kamu" %}Semua kartumu habis lebih dulu.{% else %}Coba lagi, kamu pasti bisa.{% endif %}</p>
+    <button class="btn btn-dark rounded-pill fw-bold px-4">Main lagi</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}
